@@ -93,8 +93,9 @@ impl WaylandFrontend {
             .get(&output)
             .is_some_and(|current| current.id() == resource.id());
         if owns_control {
+            // The KMS loop owns an accepted SetMode, even if the client has
+            // already destroyed its control object. Only release ownership.
             self.output_power.controllers.remove(&output);
-            self.output_power.pending.remove(&output);
         }
     }
 
